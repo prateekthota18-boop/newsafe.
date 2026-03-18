@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Psychologists</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-bolt"></i> Rewire Admin
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">
+        <i class="fas fa-chart-pie"></i> Overview
+      </a>
+      <a href="users.html" class="sidebar-link">
+        <i class="fas fa-users"></i> Users
+      </a>
+      <a href="conversations.html" class="sidebar-link">
+        <i class="fas fa-comments"></i> Conversations
+      </a>
+      <a href="psychologists.html" class="sidebar-link active">
+        <i class="fas fa-user-md"></i> Psychologists
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main" id="admin-psychs">
+    <button class="btn-secondary mobile-menu-btn" style="display: none;" id="admin-mobile-btn">
+      <i class="fas fa-bars"></i> Menu
+    </button>
+    
+    <div class="admin-page-header">
+      <h1 class="text-2xl font-bold">Psychologists Network</h1>
+      <button class="btn-primary" id="add-psych-btn">
+        <i class="fas fa-plus"></i> Add Psychologist
+      </button>
+    </div>
+
+    <!-- Psych Table -->
+    <div class="admin-table-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name & Specialization</th>
+            <th>Sessions This Week</th>
+            <th>Rating</th>
+            <th>Available</th>
+          </tr>
+        </thead>
+        <tbody id="admin-psych-tbody">
+          <!-- JS dynamic -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Add Psych Modal -->
+  <div class="modal-overlay" id="add-psych-modal">
+    <div class="modal-content">
+      <button class="modal-close"><i class="fas fa-times"></i></button>
+      <h2 class="text-xl font-bold mb-6">Add New Counselor</h2>
+      
+      <div class="input-group">
+        <label class="input-label">Full Name</label>
+        <input type="text" class="input-field" placeholder="Dr. First Last">
+      </div>
+      
+      <div class="input-group">
+        <label class="input-label">Specialization</label>
+        <input type="text" class="input-field" placeholder="E.g., CBT, Behavior Therapy">
+      </div>
+      
+      <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="input-group">
+          <label class="input-label">Languages (comma separated)</label>
+          <input type="text" class="input-field" placeholder="English, Hindi">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Price per session (₹)</label>
+          <input type="number" class="input-field" placeholder="750">
+        </div>
+      </div>
+      
+      <div class="input-group mb-6">
+        <label class="input-label">Short Bio</label>
+        <textarea class="input-field" rows="3" placeholder="Brief background..."></textarea>
+      </div>
+      
+      <button class="btn-primary w-full" style="height: 48px;" data-dismiss="modal">
+        Save Counselor
+      </button>
+    </div>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

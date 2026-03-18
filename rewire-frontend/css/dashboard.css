@@ -1,0 +1,292 @@
+/* Dashboard Layout - Soft Minimal + Depth */
+
+.page-content {
+  padding: var(--space-8) var(--space-10) !important;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Greeting Section */
+.dashboard-header {
+  margin-bottom: var(--space-8) !important;
+}
+
+.greeting-text {
+  font-size: var(--text-2xl) !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 4px !important;
+}
+
+.greeting-subtext {
+  font-size: var(--text-base) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Top Hero Section (Streak) - Replacing Ring visually */
+.streak-hero {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-card) !important;
+  padding: var(--space-8) !important;
+  border-radius: var(--radius-xl) !important;
+  margin-bottom: var(--space-10) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: var(--space-8);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Add a beautiful side gradient inside the streak hero container */
+.streak-hero::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; width: 200px;
+  background: var(--gradient-soft);
+  mask-image: linear-gradient(to left, black, transparent);
+  -webkit-mask-image: linear-gradient(to left, black, transparent);
+  pointer-events: none;
+}
+
+/* We hide the pure SVG to enforce the linear look from prior instruction, OR
+   give the SVG a colorful twist if we keep it. The user said "use colorful data visualization". 
+   Let's keep the ring but make it vibrant. */
+.progress-ring {
+  display: flex !important; /* Show ring again for colorful data viz */
+  filter: drop-shadow(0 4px 8px rgba(79, 70, 229, 0.3));
+}
+.streak-hero .progress-ring-text {
+  color: var(--accent) !important;
+}
+.progress-ring-number {
+  font-size: 56px !important;
+  font-weight: 600 !important;
+}
+.progress-ring-label {
+  font-size: var(--text-sm) !important;
+  font-weight: 500 !important;
+}
+
+.streak-hero .flex-col {
+  text-align: left;
+}
+
+.streak-hero .font-bold {
+  display: block !important;
+  font-size: var(--text-xl) !important;
+  margin-bottom: var(--space-2) !important;
+  color: var(--text-primary) !important;
+}
+
+.streak-hero #goal-progress {
+  font-size: var(--text-base) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Stats Row */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: var(--space-6) !important;
+  margin-bottom: var(--space-10) !important;
+}
+
+.stat-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-card) !important;
+  padding: var(--space-6) !important;
+  border-radius: var(--radius-xl) !important;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover) !important;
+}
+
+.stat-header {
+  font-size: var(--text-sm) !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  margin-bottom: var(--space-4) !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-header i {
+  font-size: 16px;
+  background: var(--bg-soft);
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.stat-header .text-teal { color: var(--accent-3) !important; background: rgba(16, 185, 129, 0.1); }
+.stat-header .text-amber { color: var(--accent-4) !important; background: rgba(249, 115, 22, 0.1); }
+.stat-header .text-muted { color: var(--accent-2) !important; background: rgba(14, 165, 233, 0.1); }
+
+.stat-value {
+  font-size: var(--text-2xl) !important;
+  font-weight: 600 !important;
+  color: var(--text-primary);
+}
+
+/* Chart Canvas Block */
+.chart-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-card) !important;
+  padding: var(--space-6) !important;
+  border-radius: var(--radius-xl) !important;
+  margin-bottom: var(--space-10) !important;
+}
+
+.chart-card h2 {
+  font-size: var(--text-lg) !important;
+}
+
+/* Milestones */
+.milestones-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: var(--space-6) !important;
+  margin-bottom: var(--space-10) !important;
+}
+
+.milestone-card {
+  padding: var(--space-6) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-sm) !important;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+}
+
+.milestone-card:hover {
+  transform: translateY(-2px);
+}
+
+.milestone-card.completed {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--accent-3) !important;
+  border-top-width: 4px !important; /* Top colored rim */
+}
+
+.milestone-card.current {
+  background: var(--gradient-soft) !important;
+  border: 1px solid var(--border-focus) !important;
+  border-top: 4px solid var(--accent) !important;
+}
+
+.milestone-card.locked {
+  background: var(--bg-soft) !important;
+  border: 1px dashed var(--border) !important;
+}
+
+.milestone-icon {
+  font-size: 24px !important;
+  margin-bottom: var(--space-4) !important;
+}
+
+.completed .milestone-icon { color: var(--accent-3) !important; }
+.current .milestone-icon { color: var(--accent) !important; }
+.locked .milestone-icon { color: var(--text-muted) !important; }
+
+.milestone-title {
+  font-size: var(--text-base) !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 4px !important;
+}
+
+.milestone-desc {
+  font-size: var(--text-sm) !important;
+  font-weight: 400 !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Urgent / SOS area */
+.sos-section {
+  display: flex;
+  gap: var(--space-6) !important;
+  margin-bottom: var(--space-10) !important;
+}
+
+.sos-card {
+  flex: 1;
+  background: linear-gradient(135deg, #FEF2F2, #FFF) !important;
+  border: 1px solid #FCA5A5 !important;
+  border-radius: var(--radius-xl) !important;
+  padding: var(--space-6) var(--space-8) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.sos-btn {
+  background: var(--danger) !important;
+  color: white !important;
+  padding: 12px 24px !important;
+  border-radius: var(--radius-md) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+  transition: all 0.2s;
+}
+
+.sos-btn:hover {
+  background: #DC2626 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4) !important;
+}
+
+.recent-wins {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-xl) !important;
+  padding: var(--space-6) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.recent-wins h2 {
+  font-size: var(--text-lg) !important;
+  margin-bottom: var(--space-4) !important;
+}
+
+.win-item {
+  border-bottom: 1px solid var(--border) !important;
+  padding: 12px 0 !important;
+  display: flex;
+  align-items: center;
+}
+
+.win-item:last-child {
+  border-bottom: none !important;
+}
+
+.win-icon {
+  background: rgba(16, 185, 129, 0.1) !important;
+  color: var(--accent-3) !important;
+  border-radius: 50% !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px !important;
+}
+
+.win-item .font-medium {
+  font-weight: 500 !important;
+  color: var(--text-primary) !important;
+}
+
+@media (max-width: 768px) {
+  .page-content { padding: var(--space-4) !important; }
+  .stats-grid, .milestones-grid, .sos-section {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+  }
+}

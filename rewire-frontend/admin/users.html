@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Users Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-bolt"></i> Rewire Admin
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">
+        <i class="fas fa-chart-pie"></i> Overview
+      </a>
+      <a href="users.html" class="sidebar-link active">
+        <i class="fas fa-users"></i> Users
+      </a>
+      <a href="conversations.html" class="sidebar-link">
+        <i class="fas fa-comments"></i> Conversations
+      </a>
+      <a href="psychologists.html" class="sidebar-link">
+        <i class="fas fa-user-md"></i> Psychologists
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <button class="btn-secondary mobile-menu-btn" style="display: none;" id="admin-mobile-btn">
+      <i class="fas fa-bars"></i> Menu
+    </button>
+    
+    <div class="admin-page-header">
+      <h1 class="text-2xl font-bold">User Management</h1>
+      
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search by User ID...">
+      </div>
+      
+      <div class="filter-tabs">
+        <div class="filter-tab active">All</div>
+        <div class="filter-tab">Free</div>
+        <div class="filter-tab">Pro</div>
+        <div class="filter-tab">Pro+Psych</div>
+      </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="admin-table-container">
+      <table class="admin-table clickable-rows" id="admin-users-table">
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Streak</th>
+            <th>Plan</th>
+            <th>Last Active</th>
+            <th>Relapses</th>
+            <th>Psychologist</th>
+          </tr>
+        </thead>
+        <tbody id="admin-users-tbody">
+          <!-- JS generated -->
+           <tr><td colspan="6"><div class="skeleton" style="height:40px; width:100%;"></div></td></tr>
+           <tr><td colspan="6"><div class="skeleton" style="height:40px; width:100%;"></div></td></tr>
+           <tr><td colspan="6"><div class="skeleton" style="height:40px; width:100%;"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- User Details Drawer -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="drawer" id="user-drawer">
+    <div class="drawer-header">
+      <h2 class="text-xl font-bold flex items-center gap-2">
+        <i class="fas fa-user-circle"></i> User <span id="drawer-user-id">USR-XXXX</span>
+      </h2>
+      <button class="drawer-close"><i class="fas fa-times"></i></button>
+    </div>
+    
+    <div class="mb-6 flex gap-2" id="drawer-plan">
+      <!-- Badge in JS -->
+    </div>
+    
+    <div class="profile-stats">
+      <div class="card p-4">
+        <div class="text-xs text-muted mb-1">Current Streak</div>
+        <div class="text-xl font-bold text-teal" id="drawer-streak">-- days</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-muted mb-1">Total Relapses</div>
+        <div class="text-xl font-bold text-coral" id="drawer-relapses">--</div>
+      </div>
+    </div>
+    
+    <h3 class="font-bold mb-3">Recent Triggers</h3>
+    <div class="card mb-6 flex flex-col gap-3">
+      <div class="flex justify-between text-sm"><span>Stress</span> <span class="font-bold">45%</span></div>
+      <div class="w-full bg-secondary rounded-full h-2"><div class="bg-amber h-2 rounded-full" style="width: 45%"></div></div>
+      
+      <div class="flex justify-between text-sm"><span>Boredom</span> <span class="font-bold">30%</span></div>
+      <div class="w-full bg-secondary rounded-full h-2"><div class="bg-muted h-2 rounded-full" style="width: 30%"></div></div>
+    </div>
+    
+    <h3 class="font-bold mb-3">Assigned Psychologist</h3>
+    <div class="card flex items-center gap-3 mb-6">
+      <div class="user-avatar"><i class="fas fa-user-md"></i></div>
+      <div>
+        <div class="font-bold text-sm">Dr. Priya Sharma</div>
+        <div class="text-xs text-muted">2 sessions completed</div>
+      </div>
+    </div>
+    
+    <button class="btn-secondary w-full" style="color: var(--coral); border-color: rgba(224, 82, 82, 0.3);">
+      <i class="fas fa-flag"></i> Flag User for Review
+    </button>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streaks - Rewire</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/streaks.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="dashboard.html" class="logo">
+        <i class="fas fa-bolt"></i> Rewire
+      </a>
+      
+      <div class="nav-links" id="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="streaks.html" class="nav-link active">Streaks</a>
+        <a href="progress.html" class="nav-link">Progress</a>
+        <a href="book-session.html" class="nav-link">Book Session</a>
+      </div>
+      
+      <div class="user-menu">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-dropdown" id="user-dropdown">
+          <a href="#" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+          <a href="#" class="dropdown-item" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+      
+      <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page-content container">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold">Your Consistency</h1>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="card flex justify-between items-center flex-wrap gap-4 mb-8">
+      <div class="text-center flex-1">
+        <div class="text-muted text-sm mb-1">Current Streak</div>
+        <div class="text-3xl font-bold text-teal skeleton stat-number" id="stat-current-streak">--</div>
+      </div>
+      <div class="hidden md:block" style="width: 1px; height: 40px; background-color: var(--border);"></div>
+      <div class="text-center flex-1">
+        <div class="text-muted text-sm mb-1">Best Streak</div>
+        <div class="text-3xl font-bold text-amber skeleton stat-number" id="stat-best-streak">--</div>
+      </div>
+      <div class="hidden md:block" style="width: 1px; height: 40px; background-color: var(--border);"></div>
+      <div class="text-center flex-1">
+        <div class="text-muted text-sm mb-1">Total Clean Days</div>
+        <div class="text-3xl font-bold text-primary skeleton stat-number" id="stat-total-clean">--</div>
+      </div>
+    </div>
+
+    <!-- Heatmap Card -->
+    <div class="card heatmap-card mb-8">
+      <h2 class="text-lg font-bold mb-4">90-Day History</h2>
+      
+      <div class="heatmap-container">
+        <!-- Month labels -->
+        <div class="heatmap-months">
+          <span>Dec</span>
+          <span>Jan</span>
+          <span>Feb</span>
+        </div>
+        
+        <div class="heatmap-grid-area">
+          <div class="heatmap-day-labels">
+            <span>Mon</span>
+            <span>Wed</span>
+            <span>Fri</span>
+          </div>
+          
+          <div class="heatmap-grid" id="heatmap-grid">
+            <!-- JavaScript will populate 90 cells (13 cols x 7 rows roughly) -->
+            <div class="skeleton" style="width: 100%; height: 100%;"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-4 mt-6 text-xs text-muted">
+        <span>Less</span>
+        <div class="flex gap-1 items-center">
+          <div class="heatmap-cell relapse"></div>
+          <div class="heatmap-cell" style="background-color: var(--bg-secondary);"></div>
+          <div class="heatmap-cell clean"></div>
+        </div>
+        <span>More</span>
+      </div>
+    </div>
+
+    <!-- Relapse Log Section -->
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-xl font-bold">Your patterns (data, not shame)</h2>
+      <button class="btn-primary" id="log-relapse-btn">
+        <i class="fas fa-plus"></i> Log Today
+      </button>
+    </div>
+
+    <div class="grid gap-4" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));" id="relapses-list">
+      <div class="skeleton" style="height: 100px; border-radius: 12px;"></div>
+      <div class="skeleton" style="height: 100px; border-radius: 12px;"></div>
+    </div>
+  </main>
+
+  <!-- Relapse Logging Modal -->
+  <div class="modal-overlay" id="relapse-modal">
+    <div class="modal-content">
+      <button class="modal-close"><i class="fas fa-times"></i></button>
+      <h2 class="text-xl font-bold mb-2">What happened?</h2>
+      <p class="text-sm text-muted mb-6">(This helps us help you)</p>
+      
+      <div class="mb-6">
+        <label class="font-bold text-sm mb-3 block">Primary trigger:</label>
+        <div class="trigger-selector">
+          <button class="trigger-btn" data-trigger="stress">Stress</button>
+          <button class="trigger-btn" data-trigger="boredom">Boredom</button>
+          <button class="trigger-btn" data-trigger="loneliness">Loneliness</button>
+          <button class="trigger-btn" data-trigger="latenight">Late Night</button>
+        </div>
+      </div>
+      
+      <div class="input-group mb-6">
+        <label class="input-label" for="relapse-note">Anything else you want to note? (optional)</label>
+        <textarea id="relapse-note" class="input-field" placeholder="Briefly write down your thoughts..."></textarea>
+      </div>
+      
+      <button id="submit-log-btn" class="btn-primary w-full" style="height: 48px;">
+        Log it — no judgment
+      </button>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/streaks.js"></script>
+</body>
+</html>

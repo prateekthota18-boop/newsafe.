@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Rewire</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-bolt"></i> Rewire Admin
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link active">
+        <i class="fas fa-chart-pie"></i> Overview
+      </a>
+      <a href="users.html" class="sidebar-link">
+        <i class="fas fa-users"></i> Users
+      </a>
+      <a href="conversations.html" class="sidebar-link">
+        <i class="fas fa-comments"></i> Conversations
+      </a>
+      <a href="psychologists.html" class="sidebar-link">
+        <i class="fas fa-user-md"></i> Psychologists
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="#" class="sidebar-link" id="admin-logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <button class="btn-secondary mobile-menu-btn" style="display: none;" id="admin-mobile-btn">
+      <i class="fas fa-bars"></i> Menu
+    </button>
+    
+    <h1 class="text-2xl font-bold mb-6">Platform Overview</h1>
+
+    <!-- Stats -->
+    <div class="grid gap-4 mb-8" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));" id="admin-dashboard-stats">
+      <div class="card">
+        <div class="text-muted text-sm mb-1">Total Users</div>
+        <div class="text-3xl font-bold skeleton stat-number" id="stat-total-users" style="width: 80px; height: 35px;"></div>
+      </div>
+      <div class="card">
+        <div class="text-muted text-sm mb-1">Active This Week</div>
+        <div class="text-3xl font-bold text-teal skeleton stat-number" id="stat-active-users" style="width: 80px; height: 35px;"></div>
+      </div>
+      <div class="card">
+        <div class="text-muted text-sm mb-1">Pro Subscribers</div>
+        <div class="text-3xl font-bold text-primary skeleton stat-number" id="stat-pro" style="width: 80px; height: 35px;"></div>
+      </div>
+      <div class="card">
+        <div class="text-muted text-sm mb-1">Sessions Booked</div>
+        <div class="text-3xl font-bold text-amber skeleton stat-number" id="stat-sessions" style="width: 80px; height: 35px;"></div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid gap-6 mb-8" style="grid-template-columns: 2fr 1fr;">
+      <div class="card">
+        <h2 class="font-bold text-lg mb-4">Daily Signups (Last 30 Days)</h2>
+        <div style="height: 250px;">
+          <canvas id="signupChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="font-bold text-lg mb-4">Plan Distribution</h2>
+        <div style="height: 250px;">
+          <canvas id="planChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Table -->
+    <div class="card">
+      <h2 class="font-bold text-lg mb-4">Recent Activity</h2>
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>User ID</th>
+              <th>Action</th>
+              <th>Plan</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>USR-8942</td>
+              <td>Logged a relapse</td>
+              <td><span class="badge green">PRO</span></td>
+              <td><span class="text-muted">10 mins ago</span></td>
+            </tr>
+            <tr>
+              <td>USR-7731</td>
+              <td>Booked Dr. Sharma</td>
+              <td><span class="badge" style="background-color: rgba(99, 102, 241, 0.15); color: #818CF8;">PRO+PSYCH</span></td>
+              <td><span class="text-muted">1 hour ago</span></td>
+            </tr>
+            <tr>
+              <td>USR-5590</td>
+              <td>Started Day 1</td>
+              <td><span class="badge">FREE</span></td>
+              <td><span class="text-muted">2 hours ago</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

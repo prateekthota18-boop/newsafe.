@@ -1,0 +1,250 @@
+/* Admin Panel - High end backend UI */
+
+/* Admin Body & Container */
+.admin-body {
+  background-color: var(--bg-page) !important;
+}
+
+.admin-sidebar {
+  width: 240px !important;
+  background-color: var(--bg-card) !important;
+  border-right: 1px solid var(--border) !important;
+  position: fixed;
+  top: 0 !important;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  height: 64px !important;
+  padding: 0 var(--space-6) !important;
+  border-bottom: 1px solid var(--border) !important;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-logo {
+  font-size: var(--text-lg) !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+}
+
+.sidebar-logo i { color: var(--accent) !important; }
+
+.sidebar-nav {
+  padding: var(--space-6) var(--space-4) !important;
+  gap: 8px !important;
+}
+
+.sidebar-link {
+  padding: 10px 14px !important;
+  color: var(--text-secondary) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 500 !important;
+  border-radius: var(--radius-md) !important;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background-color: var(--bg-soft) !important;
+  color: var(--text-primary) !important;
+}
+
+.sidebar-link.active {
+  background-color: var(--accent-light) !important;
+  color: var(--accent) !important;
+}
+
+.admin-main {
+  margin-left: 240px !important;
+  padding: 40px 48px !important;
+  background-color: var(--bg-page) !important;
+  min-height: 100vh;
+}
+
+.admin-main h1 {
+  font-size: var(--text-2xl) !important;
+  font-weight: 600 !important;
+  margin-bottom: var(--space-8) !important;
+}
+
+/* Top Filters & Search */
+.admin-page-header {
+  margin-bottom: var(--space-8) !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-bar {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  height: 40px !important;
+  box-shadow: var(--shadow-sm) !important;
+  display: flex;
+  align-items: center;
+  padding: 0 12px !important;
+  width: 300px;
+}
+
+.search-bar:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-light) !important;
+}
+
+.search-bar input {
+  font-size: var(--text-sm) !important;
+  padding: 8px !important;
+  width: 100%;
+}
+
+.filter-tabs {
+  background-color: var(--bg-soft) !important;
+  border: 1px solid var(--border) !important;
+  padding: 4px !important;
+  border-radius: var(--radius-md) !important;
+  gap: 4px !important;
+  display: flex;
+}
+
+.filter-tab {
+  border-radius: var(--radius-sm) !important;
+  font-size: var(--text-sm) !important;
+  color: var(--text-secondary) !important;
+  padding: 6px 14px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-tab.active {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* Tables - White Card Wrapper */
+.admin-table-container {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-xl) !important;
+  background-color: var(--bg-card) !important;
+  box-shadow: var(--shadow-card) !important;
+  overflow: hidden; /* So border radius wraps table */
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th, .admin-table td {
+  padding: 16px 20px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none !important;
+}
+
+.admin-table th {
+  background-color: var(--bg-soft) !important;
+  font-size: var(--text-xs) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  color: var(--text-secondary) !important;
+}
+
+.admin-table td {
+  font-size: var(--text-sm) !important;
+  color: var(--text-primary) !important;
+}
+
+.admin-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.admin-table tbody tr:hover {
+  background-color: var(--bg-soft) !important;
+}
+
+/* Chat / Conversations Split Layout */
+.conversations-layout {
+  gap: var(--space-6) !important;
+  height: calc(100vh - 180px) !important;
+  display: flex !important;
+}
+
+.conversations-list {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-card) !important;
+  overflow: hidden;
+  width: 320px;
+}
+
+.chat-panel {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-card) !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  border-bottom: 1px solid var(--border) !important;
+  padding: var(--space-4) var(--space-6) !important;
+  background-color: var(--bg-soft) !important;
+}
+
+.convo-item {
+  border-bottom: 1px solid var(--border) !important;
+  padding: var(--space-4) !important;
+  transition: background-color 0.2s;
+}
+
+.convo-item:hover {
+  background-color: var(--bg-soft) !important;
+}
+
+.convo-item.active {
+  background-color: var(--accent-light) !important;
+  border-left: 3px solid var(--accent) !important;
+}
+
+.chat-messages {
+  background-color: var(--bg-page) !important; /* Slight contrast from chat panel borders */
+  padding: var(--space-6) !important;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.chat-bubble {
+  border-radius: var(--radius-lg) !important;
+  padding: 12px 16px !important;
+  font-size: var(--text-sm) !important;
+  line-height: var(--leading-normal) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.chat-bubble.bot {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-secondary) !important;
+  border-bottom-left-radius: 4px !important;
+}
+
+.chat-bubble.user {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  color: var(--text-inverse) !important;
+  border-bottom-right-radius: 4px !important;
+}

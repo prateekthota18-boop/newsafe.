@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Rewire</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="dashboard.html" class="logo">
+        <i class="fas fa-bolt"></i> Rewire
+      </a>
+      
+      <div class="nav-links" id="nav-links">
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="streaks.html" class="nav-link">Streaks</a>
+        <a href="progress.html" class="nav-link">Progress</a>
+        <a href="book-session.html" class="nav-link">Book Session</a>
+      </div>
+      
+      <div class="user-menu">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-dropdown" id="user-dropdown">
+          <a href="#" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+          <a href="#" class="dropdown-item" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+      
+      <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page-content container">
+    <!-- Greeting Bar -->
+    <div class="dashboard-header flex justify-between items-center flex-wrap gap-4">
+      <div>
+        <h1 class="greeting-text">Good morning, <span id="greeting-name" class="skeleton skeleton-text" style="display:inline-block; width:150px; height:30px; margin:0; vertical-align:middle;"></span>.</h1>
+        <p class="greeting-subtext">Day <span id="streak-days-subtitle">...</span> of your reset. Keep going.</p>
+      </div>
+      <div class="date-text" id="current-date">Loading...</div>
+    </div>
+
+    <!-- Streak Hero -->
+    <div class="card streak-hero">
+      <div class="progress-ring">
+        <svg viewBox="0 0 200 200">
+          <circle class="progress-ring-circle-bg" cx="100" cy="100" r="88" />
+          <circle class="progress-ring-circle" cx="100" cy="100" r="88" />
+        </svg>
+        <div class="progress-ring-text">
+          <span class="progress-ring-number skeleton" id="main-streak" style="width: 60px; height: 50px;"></span>
+          <span class="progress-ring-label">days</span>
+        </div>
+      </div>
+      <div class="font-bold">Goal: 90 days</div>
+      <div class="text-muted text-sm" id="goal-progress">Loading...</div>
+    </div>
+
+    <!-- 4 Stats Row -->
+    <div class="stats-grid">
+      <div class="card stat-card">
+        <div class="stat-header">
+          <span>Current Streak</span>
+          <i class="fas fa-arrow-up text-teal"></i>
+        </div>
+        <div class="stat-value skeleton" id="stat-current-streak"></div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-header">
+          <span>Longest Streak</span>
+          <i class="fas fa-trophy text-amber"></i>
+        </div>
+        <div class="stat-value skeleton" id="stat-longest-streak"></div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-header">
+          <span>Relapses This Month</span>
+          <i class="fas fa-history text-muted"></i>
+        </div>
+        <div class="stat-value skeleton" id="stat-relapses"></div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-header">
+          <span>Days Clean This Year</span>
+          <i class="fas fa-calendar-check text-teal"></i>
+        </div>
+        <div class="stat-value skeleton" id="stat-clean-days"></div>
+      </div>
+    </div>
+
+    <!-- Mood Chart -->
+    <div class="card chart-card">
+      <h2 class="font-bold text-lg mb-4">Mood Check-ins</h2>
+      <div style="height: 300px; position: relative;">
+        <canvas id="moodChart" class="skeleton skeleton-block"></canvas>
+      </div>
+    </div>
+
+    <!-- Milestones Row -->
+    <h2 class="font-bold text-lg mb-4">Your Brain's Recovery</h2>
+    <div class="milestones-grid">
+      <div class="card milestone-card completed">
+        <div class="milestone-icon"><i class="fas fa-check"></i></div>
+        <div class="milestone-title">Day 7</div>
+        <div class="milestone-desc">Your sleep starts improving</div>
+      </div>
+      <div class="card milestone-card completed">
+        <div class="milestone-icon"><i class="fas fa-check"></i></div>
+        <div class="milestone-title">Day 14</div>
+        <div class="milestone-desc">Anxiety begins to reduce</div>
+      </div>
+      <div class="card milestone-card current">
+        <div class="milestone-icon"><i class="fas fa-lock"></i></div>
+        <div class="milestone-title">Day 30</div>
+        <div class="milestone-desc text-teal">7 days away</div>
+      </div>
+      <div class="card milestone-card locked">
+        <div class="milestone-icon"><i class="fas fa-lock"></i></div>
+        <div class="milestone-title">Day 90</div>
+        <div class="milestone-desc">The full reset</div>
+      </div>
+    </div>
+
+    <!-- SOS & Wins Section -->
+    <div class="sos-section">
+      <div class="card sos-card">
+        <button class="sos-btn" id="sos-btn">
+          <i class="fas fa-life-ring"></i> I need help right now
+        </button>
+      </div>
+      
+      <div class="card recent-wins">
+        <h2 class="font-bold text-lg" style="margin-bottom: 16px;">Recent Wins</h2>
+        <div class="win-item">
+          <div class="win-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="font-medium text-sm">Survived an urge at 11 PM — SOS used successfully</div>
+        </div>
+        <div class="win-item">
+          <div class="win-icon"><i class="fas fa-fire"></i></div>
+          <div class="font-medium text-sm">7-day streak completed</div>
+        </div>
+        <div class="win-item">
+          <div class="win-icon"><i class="fas fa-smile"></i></div>
+          <div class="font-medium text-sm">First mood log submitted</div>
+        </div>
+        <div class="win-item">
+          <div class="win-icon"><i class="fas fa-rocket"></i></div>
+          <div class="font-medium text-sm">Onboarding completed</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SOS Modal -->
+  <div class="modal-overlay" id="sos-modal">
+    <div class="modal-content text-center">
+      <button class="modal-close"><i class="fas fa-times"></i></button>
+      <div style="font-size: 3rem; color: var(--coral); margin-bottom: 16px;"><i class="fas fa-lungs"></i></div>
+      <h2 class="text-2xl font-bold mb-4">You've got this. Let's breathe.</h2>
+      
+      <div class="text-left bg-secondary p-4 rounded-lg mb-6 card" style="background-color: var(--bg-secondary);">
+        <h3 class="font-bold mb-2">The 5-4-3-2-1 Technique:</h3>
+        <ul style="list-style-position: inside; color: var(--text-secondary); line-height: 1.8;" class="text-sm">
+          <li>Acknowledge <strong>5</strong> things you can see around you.</li>
+          <li>Acknowledge <strong>4</strong> things you can touch.</li>
+          <li>Acknowledge <strong>3</strong> things you can hear.</li>
+          <li>Acknowledge <strong>2</strong> things you can smell.</li>
+          <li>Acknowledge <strong>1</strong> thing you can taste.</li>
+        </ul>
+      </div>
+      
+      <p class="font-bold text-lg mb-6">The urge lasts 10 minutes. You're stronger than it.</p>
+      
+      <a href="#" class="btn-primary w-full" style="height: 48px; font-size: 1.125rem;">Talk to your companion <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
